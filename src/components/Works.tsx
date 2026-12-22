@@ -32,16 +32,15 @@ const works: Work[] = [
   {
     img: "/images/work-orange.jpg",
     title: "SHADOW RISING",
-    tag: "BANNER",
-    note: "Unreleased game",
+    tag: "THUMBNAIL",
   },
   {
     img: "/images/work-blue.jpg",
     title: "GEAR UP",
-    tag: "GAME ART",
+    tag: "THUMBNAIL",
     scrim: true,
   },
-  { img: "/images/work-purple.jpg", title: "HUNTERS", tag: "COMMISSION" },
+  { img: "/images/work-purple.jpg", title: "HUNTERS", tag: "THUMBNAIL" },
   { img: "/images/work-copper.jpg", title: "FIRE FORCE", tag: "THUMBNAIL", span: "col-span-2" },
 ];
 

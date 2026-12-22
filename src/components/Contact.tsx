@@ -7,9 +7,12 @@ import { cn } from "@/utils/cn";
 const types = [
   { label: "Thumbnail", phrase: "a thumbnail" },
   { label: "Icon", phrase: "an icon" },
-  { label: "Banner", phrase: "a banner" },
-  { label: "Character art", phrase: "some character art" },
-  { label: "Finished artwork", phrase: "a finished artwork" },
+];
+
+const steps = [
+  "Copy the message.",
+  "Add sametto as a friend on Discord.",
+  "Paste it and send. You can add reference pictures there.",
 ];
 
 const inputClass =
@@ -28,7 +31,8 @@ function useCopied() {
 }
 
 export default function Contact() {
-  const [type, setType] = useState(types[0]);
+  const [preset, setPreset] = useState<string | null>(types[0].label);
+  const [custom, setCustom] = useState("");
   const [game, setGame] = useState("");
   const [idea, setIdea] = useState("");
   const [deadline, setDeadline] = useState("");
@@ -36,26 +40,28 @@ export default function Contact() {
   const [nameCopied, flashName] = useCopied();
 
   const message = useMemo(() => {
-    const parts = [`Hey Samet! I'd like to commission ${type.phrase} for ${game.trim() || "my Roblox game"}.`];
+    const phrase =
+      types.find((t) => t.label === preset)?.phrase ?? (custom.trim() || "custom artwork");
+    const parts = [`Hey Samet! I'd like to commission ${phrase} for ${game.trim() || "my Roblox game"}.`];
     if (idea.trim()) parts.push(`What I have in mind: ${idea.trim()}`);
     if (deadline.trim()) parts.push(`I need it ${deadline.trim()}.`);
     parts.push("Are you free, and what would it cost?");
     return parts.join("\n\n");
-  }, [type, game, idea, deadline]);
+  }, [preset, custom, game, idea, deadline]);
 
-  const copyMessage = () => {
-    copyText(message, undefined, true);
-    flashMessage();
+  const copyMessage = async () => {
+    if (await copyText(message, undefined, true)) flashMessage();
   };
 
-  const copyUsername = () => {
-    window.open("https://discord.com/channels/@me", "_blank", "noopener,noreferrer");
-    copyText("sametto", undefined, true);
+  const copyUsername = async () => {
+    const ok = await copyText("sametto", undefined, true);
+    if (!ok) return;
     flashName();
+    window.open("https://discord.com/channels/@me", "_blank", "noopener,noreferrer");
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 pb-6 pt-24 md:px-6 md:pb-8 md:pt-32">
       <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 left-1/2 h-[460px] w-[620px] -translate-x-1/2 rounded-full bg-lust/20 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl">
@@ -74,17 +80,17 @@ export default function Contact() {
               <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
                 What do you need?
               </p>
-              <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Type of work">
+              <div className="mt-3 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Type of work">
                 {types.map((t) => (
                   <button
                     key={t.label}
                     type="button"
                     role="radio"
-                    aria-checked={type.label === t.label}
-                    onClick={() => setType(t)}
+                    aria-checked={preset === t.label}
+                    onClick={() => setPreset(t.label)}
                     className={cn(
                       "rounded-full px-4 py-2 text-sm font-semibold transition",
-                      type.label === t.label
+                      preset === t.label
                         ? "bg-lust text-white"
                         : "bg-white/5 text-white/70 ring-1 ring-white/15 hover:bg-white/10"
                     )}
@@ -92,6 +98,21 @@ export default function Contact() {
                     {t.label}
                   </button>
                 ))}
+                <input
+                  type="text"
+                  value={custom}
+                  onChange={(e) => {
+                    setCustom(e.target.value);
+                    setPreset(null);
+                  }}
+                  onFocus={() => setPreset(null)}
+                  placeholder="what do you need?"
+                  aria-label="Something else you need"
+                  className={cn(
+                    "min-w-0 flex-1 basis-40 rounded-full bg-white/5 px-4 py-2 text-sm font-semibold text-white/70 outline-none ring-1 transition placeholder:text-white/40 hover:bg-white/10 focus:ring-ember/70",
+                    custom.trim() && preset === null ? "text-cream ring-ember/70" : "ring-white/15"
+                  )}
+                />
               </div>
 
               <div className="mt-6 space-y-5">
@@ -158,6 +179,12 @@ export default function Contact() {
                   {nameCopied ? "Copied" : "Copy username"}
                 </button>
               </div>
+
+              <ol className="mt-5 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-white/60 marker:font-mono marker:text-ember">
+                {steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
 
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
                 <a

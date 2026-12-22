@@ -25,7 +25,6 @@ export default function About() {
             </Fact>
             <Fact k="Based in" delay={70}>
               <Location />
-              <span className="mt-0.5 block text-xs font-normal text-white/40">(lit. Blacksmiths)</span>
             </Fact>
             <Fact k="Discord" delay={140}>
               sametto
