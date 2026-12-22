@@ -14,9 +14,9 @@ function Shell() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg text-txt antialiased">
+    <div className="min-h-screen text-txt antialiased">
       <Nav />
-      <main className="pt-[52px]">
+      <main className="pt-16">
         <Hero />
         <About />
         <Work />
