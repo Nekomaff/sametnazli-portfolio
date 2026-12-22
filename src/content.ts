@@ -191,22 +191,22 @@ export const experience = [
 
 export const services = [
   {
-    icon: "🎯",
+    icon: "target" as const,
     title: "Roblox thumbnail art",
     body: "Artwork made to read quickly, hit hard, and carry the mood of a game even at small sizes.",
   },
   {
-    icon: "🧍",
+    icon: "user" as const,
     title: "Commissioned character visuals",
     body: "Character-led scenes, promo illustrations, and artwork built around a clearer dramatic focus.",
   },
   {
-    icon: "🪄",
+    icon: "frame" as const,
     title: "Poster-style studies",
     body: "Cleaner, more presentation-led visuals built around blur, contrast, and stronger color relationships.",
   },
   {
-    icon: "📣",
+    icon: "megaphone" as const,
     title: "Social release art",
     body: "Artwork for X posts, banners, announcements, and personal drops that still feels curated instead of disposable.",
   },
@@ -217,19 +217,19 @@ export const socials = [
     label: "X / Twitter",
     handle: "@_SametNazli",
     href: "https://x.com/_SametNazli",
-    icon: "✳️",
+    icon: "x" as const,
   },
   {
     label: "Alt account",
     handle: "@_ssametto",
     href: "https://x.com/_ssametto",
-    icon: "◌",
+    icon: "at" as const,
   },
   {
     label: "Discord",
     handle: "sametto",
     href: "https://discord.com/app",
-    icon: "💬",
+    icon: "discord" as const,
   },
 ];
 
@@ -248,7 +248,10 @@ export const contact = {
 export type BriefField = {
   id: string;
   label: string;
-  type: "text" | "textarea" | "select";
+  type: "text" | "textarea" | "select" | "count";
+  helper?: string;
+  min?: number;
+  max?: number;
   placeholder?: string;
   required?: boolean;
   options?: string[];
@@ -285,7 +288,7 @@ export const briefGroups: BriefGroup[] = [
         id: "platform",
         label: "Where will it be used?",
         type: "text",
-        placeholder: "Example: Roblox game page, X post, Discord banner",
+        placeholder: "Roblox thumbnail, X post, Discord",
       },
       {
         id: "deadline",
@@ -306,6 +309,14 @@ export const briefGroups: BriefGroup[] = [
         type: "textarea",
         placeholder: "How many characters, what are they doing, what angle or pose matters most?",
         required: true,
+      },
+      {
+        id: "characterCount",
+        label: "Character count",
+        type: "count",
+        min: 1,
+        max: 10,
+        helper: "You can include 1 character in the base price; each extra character adds +10K R$.",
       },
       {
         id: "mood",
@@ -349,7 +360,7 @@ export const briefGroups: BriefGroup[] = [
         id: "budget",
         label: "Budget range",
         type: "text",
-        placeholder: "Example: 25–50$ / open to quote",
+        placeholder: "Example: 50K R$",
       },
       {
         id: "contact",
@@ -369,3 +380,14 @@ export const briefGroups: BriefGroup[] = [
 ];
 
 export const totalBriefFields = briefGroups.reduce((n, g) => n + g.fields.length, 0);
+
+export const EXTRA_CHARACTER_PRICE_K = 10;
+
+export function characterCountFrom(value: string | undefined) {
+  const n = Number.parseInt(value ?? "", 10);
+  return Number.isFinite(n) && n >= 1 ? n : 1;
+}
+
+export function extraCharacterAddOn(count: number) {
+  return `+${Math.max(0, count - 1) * EXTRA_CHARACTER_PRICE_K}K R$`;
+}
