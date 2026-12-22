@@ -12,7 +12,7 @@ export default function App() {
   return (
     <div className="grain relative min-h-screen bg-pearl-deep font-body text-cream antialiased">
       <Nav />
-      <main>
+      <main className="-mb-6">
         <Hero />
         <Marquee />
         <Works />

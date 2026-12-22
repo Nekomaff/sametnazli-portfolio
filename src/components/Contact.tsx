@@ -61,7 +61,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 pb-6 pt-24 md:px-6 md:pb-8 md:pt-32">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32">
       <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 left-1/2 h-[460px] w-[620px] -translate-x-1/2 rounded-full bg-lust/20 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl">
@@ -106,7 +106,7 @@ export default function Contact() {
                     setPreset(null);
                   }}
                   onFocus={() => setPreset(null)}
-                  placeholder="what do you need?"
+                  placeholder="Other"
                   aria-label="Something else you need"
                   className={cn(
                     "min-w-0 flex-1 basis-40 rounded-full bg-white/5 px-4 py-2 text-sm font-semibold text-white/70 outline-none ring-1 transition placeholder:text-white/40 hover:bg-white/10 focus:ring-ember/70",
@@ -121,7 +121,7 @@ export default function Contact() {
                   <input
                     value={game}
                     onChange={(e) => setGame(e.target.value)}
-                    placeholder="Shadow Rising"
+                    placeholder="e.g. Fighters Arena"
                     className={cn(inputClass, "font-body text-sm normal-case tracking-normal")}
                   />
                 </label>
@@ -131,7 +131,7 @@ export default function Contact() {
                     value={idea}
                     onChange={(e) => setIdea(e.target.value)}
                     rows={3}
-                    placeholder="Two knights back to back, red sky, lots of sparks"
+                    placeholder="Pose, characters, lighting, references..."
                     className={cn(inputClass, "resize-none font-body text-sm normal-case tracking-normal")}
                   />
                 </label>
@@ -140,7 +140,7 @@ export default function Contact() {
                   <input
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    placeholder="by the end of next week"
+                    placeholder="e.g. Friday / no rush"
                     className={cn(inputClass, "font-body text-sm normal-case tracking-normal")}
                   />
                 </label>
