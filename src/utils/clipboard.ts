@@ -2,9 +2,11 @@ export function toast(message: string) {
   window.dispatchEvent(new CustomEvent<string>("app:toast", { detail: message }));
 }
 
-export async function copyText(text: string, label?: string) {
+export async function copyText(text: string, label?: string, silent = false) {
+  let ok = false;
   try {
     await navigator.clipboard.writeText(text);
+    ok = true;
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -13,11 +15,12 @@ export async function copyText(text: string, label?: string) {
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
+      ok = document.execCommand("copy");
     } catch {
       /* clipboard unavailable */
     }
     ta.remove();
   }
-  toast(label ? `${label} copied — ${text}` : `Copied "${text}"`);
+  if (ok && !silent) toast(label ? `${label} copied — ${text}` : `Copied "${text}"`);
+  return ok;
 }

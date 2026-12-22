@@ -1,11 +1,5 @@
 import Reveal from "./Reveal";
-
-const facts = [
-  { k: "On Roblox since", v: "Oct 2016" },
-  { k: "Based in", v: "Demirci, Türkiye" },
-  { k: "Discord", v: "sametto" },
-  { k: "Alt account", v: "@_ssametto" },
-];
+import Location from "./Location";
 
 export default function About() {
   return (
@@ -13,35 +7,45 @@ export default function About() {
       <div className="grid gap-10 md:grid-cols-[220px_1fr]">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember md:sticky md:top-28">
-            05 · About
+            03 · About
           </p>
         </Reveal>
         <div>
           <Reveal>
             <p className="max-w-3xl text-2xl font-medium leading-snug text-cream md:text-4xl">
-              I&apos;m <span className="font-serif italic text-ember">Samet</span> — a Roblox
-              artist from Demirci, Türkiye. Since{" "}
-              <span className="font-semibold text-neon">2016</span> I&apos;ve drawn mostly for
-              developers: thumbnails, banners, icons and character art that make a game look
-              like it belongs on the front page. When I&apos;m not working on a game, I post{" "}
-              <span className="font-serif italic text-ember">frosted cards</span>, palettes and
-              little UI experiments on X.
+              I&apos;m <span className="font-serif italic text-ember">Samet</span>, a 2D Roblox
+              artist based in <Location />. I switched from GFX to hand-drawn 2D art in{" "}
+              <span className="font-semibold text-neon">2020</span> and draw thumbnails,
+              banners, icons, and character art for developers.
             </p>
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {facts.map((f, i) => (
-              <Reveal key={f.k} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-ember/40">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-                    {f.k}
-                  </p>
-                  <p className="mt-2 font-semibold text-cream">{f.v}</p>
-                </div>
-              </Reveal>
-            ))}
+            <Fact k="On Roblox since" delay={0}>
+              Oct 2016
+            </Fact>
+            <Fact k="Based in" delay={70}>
+              <Location />
+            </Fact>
+            <Fact k="Discord" delay={140}>
+              sametto
+            </Fact>
+            <Fact k="Alt account" delay={210}>
+              @_ssametto
+            </Fact>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Fact({ k, delay, children }: { k: string; delay: number; children: React.ReactNode }) {
+  return (
+    <Reveal delay={delay}>
+      <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-ember/40">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">{k}</p>
+        <p className="mt-2 font-semibold text-cream">{children}</p>
+      </div>
+    </Reveal>
   );
 }
