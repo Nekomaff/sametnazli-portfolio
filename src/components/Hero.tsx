@@ -54,8 +54,12 @@ export default function Hero() {
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
             Samet Nazli · @_SametNazli
           </p>
-          <h1 className="mt-4 max-w-5xl text-balance font-display text-[11.5vw] uppercase leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-8xl">
-            Thumbnails, banners, and character art for{" "}
+          <h1 className="mt-4 max-w-5xl font-display text-[11.5vw] uppercase leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-8xl">
+              Thumbnails, banners,
+         <br />
+         and character art
+          <br />
+         for{" "}
             <span className="font-serif normal-case italic text-ember">Roblox.</span>
           </h1>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
