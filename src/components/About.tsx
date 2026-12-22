@@ -38,7 +38,7 @@ export function About() {
               I'm Samet. Roblox developers come to me for thumbnails and icons, and I draw layered
               anime faces for characters too.
             </p>
-            <p>My profile says I'm a blacksmith and that I live Somewhere.</p>
+            <p>I'm a blacksmith living somewhere. Every piece is forged from scratch in 2D.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-2.5">
             <a className="btn btn-solid" href={links.x} target="_blank" rel="noreferrer">

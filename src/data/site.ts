@@ -233,7 +233,7 @@ export const projects: Project[] = [
     id: "project-slayers",
     title: "Project Slayers",
     text: "Three thumbnails for a Demon Slayer inspired game with more than 680 million visits.",
-    client: { name: "@Ouw0pp", href: "https://x.com/Ouw0pp" },
+    client: { name: "@Ouw0pp", href: "https://x.com/Ouw2204" },
     posted: "August 2023",
     format: "3 thumbnails",
     posts: [
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     id: "demon-piece",
     title: "Demon Piece",
     text: "A crew meets a sea serpent in the middle of a storm. There is a 30-second timelapse of this one under the post.",
-    client: { name: "@DemonicKio", href: "https://x.com/DemonicKio" },
+    client: { name: "@DemonicKio", href: "https://x.com/LegendOfKio" },
     posted: "April 2024",
     format: "1 thumbnail",
     posts: [
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     id: "anime-legends",
     title: "Anime Legends",
     text: "Thumbnail and icon for BlockZone, the studio behind Anime Fighting Simulator.",
-    client: { name: "@BlockZone_", href: "https://x.com/BlockZone_" },
+    client: { name: "@BlockZone_", href: "https://x.com/BlockZoneGames" },
     posted: "April 2021",
     format: "1 thumbnail, 1 icon",
     posts: [
@@ -306,7 +306,7 @@ export const drawings = [
     initial: "T",
     title: "Thumbnails",
     text: "The wide picture on your game page, with your characters, a scene and room for your logo.",
-    note: "16:9, 1920 × 1080",
+    note: "16:9, 2560 × 1440",
     colors: { a: "#ff8a3d", b: "#e4201b", c: "#3a0a06", letter: "#ffe2b8", letter2: "#ff5a1f", tint: "#2667c9", deep: "#0a1f4a" },
   },
   {
@@ -314,7 +314,7 @@ export const drawings = [
     initial: "I",
     title: "Icons",
     text: "The square people see first while they scroll through games.",
-    note: "1:1, square",
+    note: "1:1, 1440x1440",
     colors: { a: "#b6ff2e", b: "#1c8f3d", c: "#061006", letter: "#f0ffce", letter2: "#7bff3a", tint: "#7a3ae0", deep: "#240a4d" },
   },
   {
