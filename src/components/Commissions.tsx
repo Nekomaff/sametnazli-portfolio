@@ -1,27 +1,42 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
 import { cn } from "@/utils/cn";
-import { copyText } from "@/utils/clipboard";
 
 const tiers = [
   {
     name: "Starter",
-    desc: "One thumbnail that stops the scroll.",
-    features: ["1 game thumbnail (1920×1080)", "2 revision rounds", "3–4 day delivery", "Source file included"],
+    num: "01",
+    price: null as string | null,
+    features: [
+      "1920×1080 thumbnail (50K R$)",
+      "1080×1080 icon (25K R$)",
+      "1 character included, +10K R$ per extra character",
+    ],
     cta: "Book Starter",
     featured: false,
   },
   {
     name: "Studio",
-    desc: "A small pack for a growing game.",
-    features: ["3 thumbnails + 1 banner", "4 revision rounds", "Priority queue", "Icon set add-on"],
+    num: "02",
+    price: "175K R$",
+    features: [
+      "Bundle: 3 × 2560×1440 thumbnails + 1 × 1440×1440 icon",
+      "Delivered in 2K at 1080p unit rates (50K × 3 + 25K)",
+      "Saves 40K R$ vs. 215K R$ individually",
+      "1 character per piece included, +10K R$ per extra character",
+    ],
     cta: "Book Studio",
     featured: true,
   },
   {
     name: "Signature",
-    desc: "The full look of your game.",
-    features: ["5 thumbnails + banner", "Icon & in-game billboards", "Art direction call", "Revisions within scope"],
+    num: "03",
+    price: null as string | null,
+    features: [
+      "2560×1440 thumbnail (60K R$)",
+      "1440×1440 icon (35K R$)",
+      "1 character included, +10K R$ per extra character",
+    ],
     cta: "Book Signature",
     featured: false,
   },
@@ -30,82 +45,70 @@ const tiers = [
 export default function Commissions() {
   return (
     <section id="commissions" className="scroll-mt-24 px-2 py-6 md:px-4">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-lust px-5 py-20 text-ink md:px-12 md:py-28">
-        <div aria-hidden className="blob-b pointer-events-none absolute -left-24 -top-24 h-[380px] w-[380px] rounded-full bg-ink/25 blur-[120px]" />
-        <div aria-hidden className="blob-a pointer-events-none absolute -bottom-32 -right-16 h-[420px] w-[420px] rounded-full bg-ember/50 blur-[130px]" />
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#0B0B0D] px-5 py-20 text-cream md:px-12 md:py-28">
+        <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 -right-24 h-[380px] w-[380px] rounded-full bg-lust/10 blur-[130px]" />
 
         <div className="relative mx-auto max-w-6xl">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ink/70">
-              04 · Commissions
+            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
+              02 · Rates
             </p>
             <h2 className="mt-4 max-w-4xl font-display text-5xl uppercase leading-[0.95] md:text-7xl">
-              Let&apos;s make your game{" "}
-              <span className="font-serif normal-case italic text-cream">impossible</span> to ignore
+              <span className="font-serif normal-case italic text-lust">Commissions</span>
             </h2>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink/75 md:text-base">
-              Most of my work is for developers — games that need a thumbnail people can&apos;t
-              scroll past. Tell me about your game on Discord and we&apos;ll pick a tier together.
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">
+              Base rates include 1 character. Extra characters are +10K R$ each (1 = +0K R$, 2 =
+              +10K R$, 3 = +20K R$).
             </p>
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {tiers.map((t, i) => (
-              <Reveal key={t.name} delay={i * 90}>
+              <Reveal key={t.name} delay={i * 90} className="h-full">
                 <div
                   className={cn(
-                    "relative flex h-full flex-col rounded-3xl p-6 md:p-7",
+                    "relative flex h-full flex-col rounded-3xl bg-white/[0.04] p-6 md:p-7",
                     t.featured
-                      ? "bg-ink text-cream shadow-2xl shadow-black/40 ring-2 ring-neon md:-translate-y-3"
-                      : "bg-pearl text-cream shadow-xl shadow-black/25"
+                      ? "border-2 border-lust shadow-2xl shadow-lust/10 md:-translate-y-3"
+                      : "border border-white/10"
                   )}
                 >
                   {t.featured && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-neon px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
-                      most booked
+                    <span className="absolute -top-3 left-6 rounded-full bg-lust px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                      Most booked
                     </span>
                   )}
-                  <p className="font-mono text-[10px] uppercase tracking-widest opacity-50">
-                    {t.featured ? "02" : i === 0 ? "01" : "03"} · tier
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                    {t.num} · Tier
                   </p>
                   <h3 className="mt-2 font-display text-3xl uppercase">{t.name}</h3>
-                  <p className="mt-2 text-sm opacity-75">{t.desc}</p>
-                  <ul className="mt-5 flex-1 space-y-2.5 text-sm">
+                  {t.price && (
+                    <p className="mt-1 font-display text-5xl text-cream">{t.price}</p>
+                  )}
+                  <ul className="mt-5 flex-1 space-y-2.5 text-sm text-white/80">
                     {t.features.map((f) => (
                       <li key={f} className="flex items-start gap-2">
-                        <Check
-                          className={cn(
-                            "mt-0.5 h-4 w-4 shrink-0",
-                            t.featured ? "text-neon" : "text-ember"
-                          )}
-                        />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-lust" />
                         {f}
                       </li>
                     ))}
                   </ul>
-                  <button
-                    onClick={() => copyText("sametto", "Discord handle")}
+                  <a
+                    href="#contact"
                     className={cn(
                       "mt-6 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition",
                       t.featured
-                        ? "bg-neon text-ink hover:brightness-110"
+                        ? "bg-lust text-white hover:bg-[#f23a34]"
                         : "bg-white/10 text-cream ring-1 ring-white/15 hover:bg-white/20"
                     )}
                   >
                     {t.cta}
                     <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  </a>
                 </div>
               </Reveal>
             ))}
           </div>
-
-          <Reveal delay={200}>
-            <p className="mt-8 font-mono text-xs text-ink/60">
-              Pricing depends on scope &amp; deadline — every commission starts with a chat on
-              Discord: sametto
-            </p>
-          </Reveal>
         </div>
       </div>
     </section>

@@ -1,0 +1,188 @@
+import { useMemo, useRef, useState, useEffect } from "react";
+import { AtSign, Check, Copy, MessageCircle } from "lucide-react";
+import Reveal from "./Reveal";
+import { copyText } from "@/utils/clipboard";
+import { cn } from "@/utils/cn";
+
+const types = [
+  { label: "Thumbnail", phrase: "a thumbnail" },
+  { label: "Icon", phrase: "an icon" },
+  { label: "Banner", phrase: "a banner" },
+  { label: "Character art", phrase: "some character art" },
+  { label: "Finished artwork", phrase: "a finished artwork" },
+];
+
+const inputClass =
+  "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-cream placeholder:text-white/30 outline-none transition focus:border-ember/60";
+
+function useCopied() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const flash = () => {
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1800);
+  };
+  return [copied, flash] as const;
+}
+
+export default function Contact() {
+  const [type, setType] = useState(types[0]);
+  const [game, setGame] = useState("");
+  const [idea, setIdea] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [messageCopied, flashMessage] = useCopied();
+  const [nameCopied, flashName] = useCopied();
+
+  const message = useMemo(() => {
+    const parts = [`Hey Samet! I'd like to commission ${type.phrase} for ${game.trim() || "my Roblox game"}.`];
+    if (idea.trim()) parts.push(`What I have in mind: ${idea.trim()}`);
+    if (deadline.trim()) parts.push(`I need it ${deadline.trim()}.`);
+    parts.push("Are you free, and what would it cost?");
+    return parts.join("\n\n");
+  }, [type, game, idea, deadline]);
+
+  const copyMessage = () => {
+    copyText(message, undefined, true);
+    flashMessage();
+  };
+
+  const copyUsername = () => {
+    window.open("https://discord.com/channels/@me", "_blank", "noopener,noreferrer");
+    copyText("sametto", undefined, true);
+    flashName();
+  };
+
+  return (
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32">
+      <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 left-1/2 h-[460px] w-[620px] -translate-x-1/2 rounded-full bg-lust/20 blur-[130px]" />
+
+      <div className="relative mx-auto max-w-6xl">
+        <Reveal>
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">04 · Contact</p>
+          <h2 className="mt-4 font-display text-[12vw] uppercase leading-[0.92] text-cream sm:text-7xl md:text-8xl">
+            Here&apos;s where to
+            <br />
+            <span className="font-serif normal-case italic text-lust">find me.</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={100} className="mt-12">
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                What do you need?
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Type of work">
+                {types.map((t) => (
+                  <button
+                    key={t.label}
+                    type="button"
+                    role="radio"
+                    aria-checked={type.label === t.label}
+                    onClick={() => setType(t)}
+                    className={cn(
+                      "rounded-full px-4 py-2 text-sm font-semibold transition",
+                      type.label === t.label
+                        ? "bg-lust text-white"
+                        : "bg-white/5 text-white/70 ring-1 ring-white/15 hover:bg-white/10"
+                    )}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-6 space-y-5">
+                <label className="block font-mono text-[10px] uppercase tracking-widest text-white/45">
+                  Name of the game
+                  <input
+                    value={game}
+                    onChange={(e) => setGame(e.target.value)}
+                    placeholder="Shadow Rising"
+                    className={cn(inputClass, "font-body text-sm normal-case tracking-normal")}
+                  />
+                </label>
+                <label className="block font-mono text-[10px] uppercase tracking-widest text-white/45">
+                  What should be in the picture?
+                  <textarea
+                    value={idea}
+                    onChange={(e) => setIdea(e.target.value)}
+                    rows={3}
+                    placeholder="Two knights back to back, red sky, lots of sparks"
+                    className={cn(inputClass, "resize-none font-body text-sm normal-case tracking-normal")}
+                  />
+                </label>
+                <label className="block font-mono text-[10px] uppercase tracking-widest text-white/45">
+                  When do you need it?
+                  <input
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                    placeholder="by the end of next week"
+                    className={cn(inputClass, "font-body text-sm normal-case tracking-normal")}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                Your message
+              </p>
+              <div className="mt-3 flex-1 rounded-2xl border border-white/10 bg-[#0B0B0D] p-5">
+                <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+                  <MessageCircle className="h-4 w-4 text-lust" />
+                  <span className="font-mono text-xs text-white/60">DM to sametto</span>
+                </div>
+                <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-cream/90" aria-live="polite">
+                  {message}
+                </p>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={copyMessage}
+                  className="flex items-center gap-2 rounded-full bg-lust px-6 py-3 text-sm font-bold text-white transition hover:bg-[#f23a34]"
+                >
+                  {messageCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  {messageCopied ? "Copied" : "Copy the message"}
+                </button>
+                <button
+                  type="button"
+                  onClick={copyUsername}
+                  className="flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-bold text-ink transition hover:bg-ember"
+                >
+                  {nameCopied ? <Check className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
+                  {nameCopied ? "Copied" : "Copy username"}
+                </button>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+                <a
+                  href="https://x.com/_SametNazli"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-cream"
+                >
+                  <AtSign className="h-3.5 w-3.5" />
+                  X (@_SametNazli)
+                </a>
+                <a
+                  href="https://x.com/_ssametto"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-cream"
+                >
+                  <AtSign className="h-3.5 w-3.5" />
+                  Alt (@_ssametto)
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

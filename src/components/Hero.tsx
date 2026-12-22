@@ -8,10 +8,11 @@ import {
   MessageCircle,
 } from "lucide-react";
 import Reveal from "./Reveal";
+import Location from "./Location";
 import { copyText } from "@/utils/clipboard";
 
 const chips = [
-  { icon: MapPin, label: "Demirci, Türkiye" },
+  { icon: MapPin, label: <Location /> },
   { icon: CalendarDays, label: "Joined October 2016" },
   { icon: AtSign, label: "alt: @_ssametto" },
 ];
@@ -51,18 +52,15 @@ export default function Hero() {
       <div className="relative mx-auto max-w-6xl">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
-            Roblox artist — X: @_SametNazli
+            Samet Nazli · @_SametNazli
           </p>
-          <h1 className="mt-4 font-display text-[13.5vw] uppercase leading-[0.92] text-cream sm:text-7xl md:text-8xl">
-            I draw the things
-            <br />
-            your <span className="text-lust">game</span> is{" "}
-            <span className="font-serif normal-case italic text-ember">missing.</span>
+          <h1 className="mt-4 max-w-5xl text-balance font-display text-[11.5vw] uppercase leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-8xl">
+            Thumbnails, banners, and character art for{" "}
+            <span className="font-serif normal-case italic text-ember">Roblox.</span>
           </h1>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <p className="max-w-md text-sm leading-relaxed text-white/55 md:text-base">
-              Thumbnails, banners and character art for Roblox developers — plus the frosted
-              cards and palettes I post on X. Cozy to look at, hard to scroll past.
+              Freelance 2D artist since 2016. DM sametto on Discord for commissions.
             </p>
             <a
               href="#work"
@@ -84,16 +82,6 @@ export default function Hero() {
                 className="h-full w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-pearl-deep via-pearl-deep/10 to-pearl-deep/30" />
-              {/* floating mini card */}
-              <div className="float-y absolute right-5 top-5 hidden sm:block">
-                <div className="frost w-36 rounded-3xl border border-white/30 p-4 md:w-40">
-                  <p className="font-mono text-[9px] uppercase tracking-widest text-white/70">sun · 16</p>
-                  <p className="font-display text-5xl text-white">09:16</p>
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
-                    <div className="h-full w-3/4 rounded-full bg-white/80" />
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="relative px-5 pb-7 md:px-8 md:pb-9">
@@ -146,9 +134,9 @@ export default function Hero() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                {chips.map((c) => (
+                {chips.map((c, i) => (
                   <span
-                    key={c.label}
+                    key={i}
                     className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 font-mono text-[11px] text-white/60 ring-1 ring-white/10"
                   >
                     <c.icon className="h-3.5 w-3.5 text-ember" />

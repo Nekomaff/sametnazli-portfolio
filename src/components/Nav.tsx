@@ -3,9 +3,8 @@ import { cn } from "@/utils/cn";
 
 const links = [
   { href: "#work", label: "Work" },
-  { href: "#cards", label: "Cards" },
-  { href: "#palette", label: "Palette" },
   { href: "#commissions", label: "Commissions" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 

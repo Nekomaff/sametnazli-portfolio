@@ -2,7 +2,7 @@ export function toast(message: string) {
   window.dispatchEvent(new CustomEvent<string>("app:toast", { detail: message }));
 }
 
-export async function copyText(text: string, label?: string) {
+export async function copyText(text: string, label?: string, silent = false) {
   try {
     await navigator.clipboard.writeText(text);
   } catch {
@@ -19,5 +19,6 @@ export async function copyText(text: string, label?: string) {
     }
     ta.remove();
   }
+  if (silent) return;
   toast(label ? `${label} copied — ${text}` : `Copied "${text}"`);
 }

@@ -4,8 +4,6 @@ const items = [
   "Roblox thumbnails",
   "Game banners",
   "Character art",
-  "Frosted cards",
-  "Palettes",
   "Commissions open",
 ];
 
