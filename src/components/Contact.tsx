@@ -61,7 +61,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32">
+    <section id="contact" className="relative mb-[25px] scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32"> 
       <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 left-1/2 h-[460px] w-[620px] -translate-x-1/2 rounded-full bg-lust/20 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl">
