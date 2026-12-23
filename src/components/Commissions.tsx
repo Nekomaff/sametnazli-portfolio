@@ -83,7 +83,27 @@ export default function Commissions() {
                   <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
                     {t.num} · Tier
                   </p>
-                  <h3 className="mt-2 font-display text-3xl uppercase">{t.name}</h3>
+                  <h3 className="relative mt-2 inline-block w-fit font-display text-3xl uppercase">
+  {t.name}
+  {t.name.trim().toLowerCase() === "signature" && (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 180 22"
+      preserveAspectRatio="none"
+      fill="none"
+      className="pointer-events-none absolute -bottom-2.5 left-0 h-3.5 w-full text-lust/85"
+    >
+      <path
+        d="M3 15C44 8 118 4 175 7C142 12 96 15 62 18C92 17 132 14 166 13"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )}
+</h3>
                   {t.price && (
                     <p className="mt-1 font-display text-5xl text-cream">{t.price}</p>
                   )}
