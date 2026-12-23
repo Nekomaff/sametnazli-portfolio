@@ -1,3 +1,4 @@
+import { COMMISSIONS_OPEN } from "@/components/Nav";
 import { useState, type MouseEvent } from "react";
 import {
   ArrowDown,
@@ -98,7 +99,15 @@ export default function Hero() {
 
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 md:text-base">
                 <span className="font-semibold text-cream">Roblox artist</span> drawing for
-                developers — <span className="font-semibold text-neon">commissions are open</span>.
+                developers — <span
+                className={
+                COMMISSIONS_OPEN
+                ? "font-semibold text-neon"
+                     : "font-semibold text-lust"
+               }
+                 >
+               {COMMISSIONS_OPEN ? "commissions are open" : "commissions are closed"}
+            </span>.
                 Thumbnails, banners, icons &amp; character art for games.
               </p>
               <p className="mt-2 text-sm text-white/60">
