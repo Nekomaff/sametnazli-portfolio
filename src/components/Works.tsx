@@ -23,14 +23,14 @@ const works: Work[] = [
     span: "col-span-2 row-span-2",
   },
   {
-    img: "/images/work-purple.jpg",
-    title: "HUNTERS",
-    tag: "THUMBNAIL",
-  },
-  {
     img: "/images/work-orange.jpg",
     title: "FIRE FORCE",
     tag: "ICON",
+  },
+  {
+    img: "/images/work-purple.jpg",
+    title: "HUNTERS",
+    tag: "THUMBNAIL",
   },
   {
     img: "/images/work-blue.jpg",
