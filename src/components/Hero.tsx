@@ -39,7 +39,7 @@ export default function Hero() {
             Samet Nazli · @_SametNazli
           </p>
           <h1 className="mt-4 max-w-5xl font-display text-[11.5vw] uppercase leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-8xl">
-              Thumbnails, icons,
+              Thumbnails, icons
          <br />
          and character art
           <br />
