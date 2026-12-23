@@ -24,32 +24,15 @@ const stats = [
 ];
 
 export default function Hero() {
-  const [glow, setGlow] = useState({ x: 72, y: 18 });
-
-  const handleMove = (e: MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setGlow({
-      x: ((e.clientX - r.left) / r.width) * 100,
-      y: ((e.clientY - r.top) / r.height) * 100,
-    });
-  };
-
   return (
-    <section id="top" onMouseMove={handleMove} className="relative overflow-hidden px-4 pt-28 md:px-6 md:pt-36">
+    <section id="top" className="relative overflow-hidden px-4 pt-28 md:px-6 md:pt-36">
       {/* ambient color fields */}
       <div aria-hidden className="blob-a pointer-events-none absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full bg-ember/25 blur-[120px]" />
       <div aria-hidden className="blob-b pointer-events-none absolute left-[-12%] top-64 h-[380px] w-[380px] rounded-full bg-lust/20 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute bottom-0 right-1/3 h-[300px] w-[300px] rounded-full bg-lagoon/25 blur-[110px]" />
-      {/* cursor-follow glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(560px circle at ${glow.x}% ${glow.y}%, rgba(254,126,60,0.14), transparent 65%)`,
-        }}
-      />
 
       <div className="relative mx-auto max-w-6xl">
+
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
             Samet Nazli · @_SametNazli

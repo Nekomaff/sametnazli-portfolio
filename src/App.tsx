@@ -7,12 +7,14 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Toaster from "@/components/Toaster";
+import CursorGlow from "@/components/CursorGlow";
 
 export default function App() {
   return (
     <div className="grain relative min-h-screen bg-pearl-deep font-body text-cream antialiased">
+      <CursorGlow />
       <Nav />
-      <main className="-mb-6">
+      <main>
         <Hero />
         <Marquee />
         <Works />
