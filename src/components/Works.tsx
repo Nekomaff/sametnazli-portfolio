@@ -26,8 +26,6 @@ const works: Work[] = [
     img: "/images/work-purple.jpg",
     title: "HUNTERS",
     tag: "THUMBNAIL",
-    note: "(FOR SALE)",
-    link: "https://x.com/_SametNazli/status/2093817088427069578",
   },
   {
     img: "/images/work-orange.jpg",
@@ -41,7 +39,10 @@ const works: Work[] = [
     scrim: true,
   },
   { img: "/images/work-neon.jpg", title: "KAIDO", tag: "THUMBNAIL" },
-  { img: "/images/work-copper.jpg", title: "FIRE FORCE", tag: "THUMBNAIL", span: "col-span-2" },
+  { img: "/images/work-copper.jpg", title: "FIRE FORCE", tag: "THUMBNAIL", span: "col-span-2" 
+     note: "(FOR SALE)",
+    link: "https://x.com/_SametNazli/status/2093817088427069578",
+  },
 ];
 
 function WorkTile({ w, onOpen }: { w: Work; onOpen: (w: Work) => void }) {
