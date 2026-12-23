@@ -135,7 +135,7 @@ export default function Works() {
               01 · Work
             </p>
             <h2 className="mt-4 font-display text-4xl uppercase leading-[0.95] text-cream md:text-6xl">
-              Selected <span className="font-serif normal-case italic text-ember">work</span>
+              Some of my <span className="font-serif normal-case italic text-ember">works</span>
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-white/50">
