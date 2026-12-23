@@ -39,7 +39,7 @@ export default function Hero() {
             Samet Nazli · @_SametNazli
           </p>
           <h1 className="mt-4 max-w-5xl font-display text-[11.5vw] uppercase leading-[0.95] text-cream sm:text-6xl md:text-7xl lg:text-8xl">
-              Thumbnails, banners,
+              Thumbnails,
          <br />
          and character art
           <br />
@@ -110,7 +110,7 @@ export default function Hero() {
                  >
                {COMMISSIONS_OPEN ? "commissions are open" : "commissions are closed"}
             </span>.
-                Thumbnails, banners, icons &amp; character art for games.
+                Thumbnails, icons &amp; character art for games.
               </p>
               <p className="mt-2 text-sm text-white/60">
                 Commissions &amp; questions → Discord:{" "}

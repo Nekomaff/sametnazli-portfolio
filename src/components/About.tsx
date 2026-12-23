@@ -17,7 +17,7 @@ export default function About() {
               I&apos;m <span className="font-serif italic text-ember">Samet</span>, a 2D Roblox
               artist based in <Location />. I switched from GFX to hand-drawn 2D art in{" "}
               <span className="font-semibold text-neon">2020</span> and draw thumbnails,
-              banners, icons, and character art for developers.
+              icons, and character art for developers.
             </p>
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">

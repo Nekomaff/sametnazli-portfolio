@@ -38,10 +38,14 @@ const works: Work[] = [
     tag: "THUMBNAIL",
     scrim: true,
   },
-  { img: "/images/work-neon.jpg", title: "KAIDO", tag: "THUMBNAIL" 
-     note: "(FOR SALE)",
+   {
+    img: "/images/work-neon.jpg",
+    title: "KAIDO",
+    tag: "THUMBNAIL",
+    note: "(FOR SALE)",
     link: "https://x.com/_SametNazli/status/2093817088427069578",
   },
+
   { img: "/images/work-copper.jpg", title: "FIRE FORCE", tag: "THUMBNAIL", span: "col-span-2" },
 ];
 
