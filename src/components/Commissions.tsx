@@ -75,7 +75,7 @@ export default function Commissions() {
                 >
                   {t.featured && (
                     <span className="absolute -top-3 left-6 rounded-full bg-lust px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-                      Most booked
+                      Best Value
                     </span>
                   )}
                   <p className="font-mono text-[10px] uppercase tracking-widest text-white/45">
