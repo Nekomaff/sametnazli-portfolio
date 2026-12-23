@@ -23,7 +23,7 @@ const works: Work[] = [
     span: "col-span-2 row-span-2",
   },
   {
-    img: "/images/work-neon.jpg",
+    img: "/images/work-purple.jpg",
     title: "KAIDO",
     tag: "THUMBNAIL",
     note: "(FOR SALE)",
@@ -40,7 +40,7 @@ const works: Work[] = [
     tag: "THUMBNAIL",
     scrim: true,
   },
-  { img: "/images/work-purple.jpg", title: "HUNTERS", tag: "THUMBNAIL" },
+  { img: "/images/work-neon.jpg", title: "KAIDO", tag: "THUMBNAIL" },
   { img: "/images/work-copper.jpg", title: "FIRE FORCE", tag: "THUMBNAIL", span: "col-span-2" },
 ];
 
