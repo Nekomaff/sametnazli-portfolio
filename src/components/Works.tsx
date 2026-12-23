@@ -138,7 +138,9 @@ export default function Works() {
             Some of my <span className="font-serif normal-case italic text-ember">works</span>
           </h2>
           <p className="mt 1.5 max-w-xs text-sm leading-relaxed text-white/50">
-            Recent commissions and personal pieces. Click any image to preview.
+            Recent commissions and personal pieces. 
+            <br />
+            Click any image to preview.
           </p>
         </div>
       </Reveal>

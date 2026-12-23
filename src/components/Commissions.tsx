@@ -58,8 +58,9 @@ export default function Commissions() {
               <span className="font-serif normal-case italic text-lust">Commissions</span>
             </h2>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">
-              Base rates include 1 character. Extra characters are +10K R$ each (1 = +0K R$, 2 =
-              +10K R$, 3 = +20K R$).
+              Base rates include 1 character.
+              <br />
+              Extra characters are +10K R$ each (1 = +0K R$, 2 = +10K R$, 3 = +20K R$).
             </p>
           </Reveal>
 

@@ -8,7 +8,7 @@ export default function About() {
         <Reveal>
           <span id="about" className="block scroll-mt-24" />
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember md:sticky md:top-28">
-            03 · About
+            03 · About me
           </p>
         </Reveal>
         <div>
