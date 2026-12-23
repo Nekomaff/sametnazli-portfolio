@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
 
+const COMMISSIONS_OPEN = false;
+
 const links = [
   { href: "#work", label: "Work" },
   { href: "#commissions", label: "Commissions" },
@@ -44,10 +46,18 @@ export default function Nav() {
         </div>
         <a
           href="#commissions"
-          className="flex items-center gap-2 rounded-full bg-neon px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink transition hover:brightness-110"
+          className={cn(
+            "flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition hover:brightness-110",
+            COMMISSIONS_OPEN ? "bg-neon text-ink" : "bg-lust text-white"
+          )}
         >
-          <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-ink" />
-          Commissions open
+          <span
+            className={cn(
+              "inline-block h-2 w-2 rounded-full",
+              COMMISSIONS_OPEN ? "pulse-dot bg-ink" : "bg-white"
+            )}
+          />
+          {COMMISSIONS_OPEN ? "Commissions open" : "Commissions closed"}
         </a>
       </nav>
     </header>
