@@ -31,12 +31,12 @@ const works: Work[] = [
   },
   {
     img: "/images/work-orange.jpg",
-    title: "PLACE HOLDER",
-    tag: "THUMBNAIL",
+    title: "FIRE FORCE",
+    tag: "ICON",
   },
   {
     img: "/images/work-blue.jpg",
-    title: "PLACE HOLDER",
+    title: "GEAR UP",
     tag: "THUMBNAIL",
     scrim: true,
   },
