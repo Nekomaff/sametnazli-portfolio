@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
 
-export const COMMISSIONS_OPEN = true;
+export const COMMISSIONS_OPEN = false;
 
 const links = [
   { href: "#work", label: "Work" },
