@@ -48,7 +48,9 @@ export default function Hero() {
           </h1>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <p className="max-w-md text-sm leading-relaxed text-white/55 md:text-base">
-              Freelance 2D artist since 2016. DM sametto on Discord for commissions.
+             Freelance 2D artist since 2016.
+              <br />
+             DM sametto on Discord for commissions.
             </p>
             <a
               href="#work"
