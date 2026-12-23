@@ -44,12 +44,13 @@ const tiers = [
 
 export default function Commissions() {
   return (
-    <section id="commissions" className="scroll-mt-24 px-2 py-6 md:px-4">
+    <section className="px-2 py-6 md:px-4">
       <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#0B0B0D] px-5 py-20 text-cream md:px-12 md:py-28">
         <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 -right-24 h-[380px] w-[380px] rounded-full bg-lust/10 blur-[130px]" />
 
         <div className="relative mx-auto max-w-6xl">
           <Reveal>
+            <span id="commissions" className="block scroll-mt-24" />
             <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
               02 · Rates
             </p>

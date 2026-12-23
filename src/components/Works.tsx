@@ -127,9 +127,10 @@ export default function Works() {
   const [active, setActive] = useState<Work | null>(null);
 
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 md:px-6 md:py-28">
+    <section className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
       <Reveal>
         <div className="mb-5">
+          <span id="work" className="block scroll-mt-24" />
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">
             01 · Work
           </p>

@@ -61,11 +61,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-24 md:px-6 md:py-32"> 
+    <section className="relative overflow-hidden px-4 py-24 md:px-6 md:py-32">
       <div aria-hidden className="blob-a pointer-events-none absolute -bottom-40 left-1/2 h-[460px] w-[620px] -translate-x-1/2 rounded-full bg-lust/20 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl">
         <Reveal>
+          <span id="contact" className="block scroll-mt-24" />
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember">04 · Contact</p>
           <h2 className="mt-4 font-display text-[12vw] uppercase leading-[0.92] text-cream sm:text-7xl md:text-8xl">
             Here&apos;s where to

@@ -3,9 +3,10 @@ import Location from "./Location";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 md:px-6 md:py-32">
+    <section className="mx-auto max-w-6xl px-4 py-24 md:px-6 md:py-32">
       <div className="grid gap-10 md:grid-cols-[220px_1fr]">
         <Reveal>
+          <span id="about" className="block scroll-mt-24" />
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-ember md:sticky md:top-28">
             03 · About
           </p>
