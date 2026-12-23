@@ -24,7 +24,7 @@ const works: Work[] = [
   },
   {
     img: "/images/work-purple.jpg",
-    title: "KAIDO",
+    title: "HUNTERS",
     tag: "THUMBNAIL",
     note: "(FOR SALE)",
     link: "https://x.com/_SametNazli/status/2093817088427069578",
